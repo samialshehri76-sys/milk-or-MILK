@@ -8,7 +8,16 @@ const KEY = 'milk-ip-data-v1';
 function load(): AppData {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as AppData;
+    if (raw) {
+      const parsed = JSON.parse(raw) as AppData;
+      // استبدال بيانات البذرة القديمة التي تضمنت أسماء أشخاص ومكاتب غير عامة
+      if (parsed?.settings?.firmName === 'مكتب آل نَهار والسديري للمحاماة والملكية الفكرية') {
+        const fresh = buildSeed();
+        localStorage.setItem(KEY, JSON.stringify(fresh));
+        return fresh;
+      }
+      return parsed;
+    }
   } catch {
     /* ignore */
   }

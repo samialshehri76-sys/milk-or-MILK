@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Bell, CalendarClock, FileStack, LayoutDashboard, Menu, BarChart3, Plus, Search, Settings2, Briefcase, CheckCheck, FileText } from 'lucide-react';
+import { Bell, CalendarClock, FileStack, Info, LayoutDashboard, Menu, BarChart3, Plus, Search, Settings2, Briefcase, CheckCheck, FileText } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
@@ -11,25 +11,26 @@ import { TypeMark } from './bits';
 import { RightFormSheet } from './right-form';
 
 const NAV = [
-  { href: '/', label: 'لوحة التحكم', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'لوحة التحكم', icon: LayoutDashboard },
   { href: '/rights', label: 'محفظة الحقوق', icon: Briefcase },
   { href: '/deadlines', label: 'المواعيد والتنبيهات', icon: CalendarClock },
   { href: '/documents', label: 'المستندات', icon: FileStack },
   { href: '/reports', label: 'التقارير', icon: BarChart3 },
   { href: '/settings', label: 'الإعدادات', icon: Settings2 },
+  { href: '/about', label: 'عن مِلك', icon: Info },
 ];
 
-function Logo() {
+function Logo({ onNav }: { onNav?: () => void }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="relative grid size-10 place-items-center rounded-xl border border-[#C5A46D]/50 bg-[#C5A46D]/10">
+    <Link href="/" onClick={onNav} data-testid="link-brand-splash" className="group flex items-center gap-3">
+      <div className="relative grid size-10 place-items-center rounded-xl border border-[#C5A46D]/50 bg-[#C5A46D]/10 transition group-hover:border-[#C5A46D] group-hover:bg-[#C5A46D]/20">
         <span className="text-lg font-bold text-[#C5A46D] leading-none">م</span>
       </div>
       <div className="leading-tight">
         <p className="text-lg font-semibold text-[#F5F3EE]">مِلك</p>
         <p className="text-[10px] tracking-[0.35em] text-[#C5A46D]/80" dir="ltr">MILK</p>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -40,7 +41,7 @@ function NavList({ onNav }: { onNav?: () => void }) {
   return (
     <nav className="space-y-1">
       {NAV.map((n) => {
-        const active = n.href === '/' ? loc === '/' : loc.startsWith(n.href);
+        const active = n.href === '/dashboard' ? loc === '/dashboard' : loc.startsWith(n.href);
         return (
           <Link key={n.href} href={n.href} onClick={onNav} data-testid={`link-nav-${n.href.slice(1) || 'home'}`}
             className={cn('group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-all duration-200',
@@ -60,7 +61,7 @@ function SidebarBody({ onNav }: { onNav?: () => void }) {
   const { settings } = useStore();
   return (
     <div className="flex h-full flex-col bg-[#172B28] px-5 py-7">
-      <Logo />
+      <Logo onNav={onNav} />
       <div className="my-7 h-px bg-gradient-to-l from-transparent via-[#C5A46D]/30 to-transparent" />
       <p className="mb-3 px-3 text-[11px] text-[#F5F3EE]/40">مساحة العمل</p>
       <NavList onNav={onNav} />
@@ -177,7 +178,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobile, setMobile] = useState(false);
   const initials = settings.lawyerName.replace(/^أ\.\s*|^د\.\s*/, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join(' ');
   return (
-    <div className="min-h-[100dvh] bg-background">
+    <div className="min-h-[100dvh] overflow-x-clip bg-background">
       <aside className="fixed inset-y-0 right-0 z-30 hidden w-[268px] lg:block"><SidebarBody /></aside>
       <Sheet open={mobile} onOpenChange={setMobile}>
         <SheetContent side="right" className="w-[280px] border-0 p-0"><SheetTitle className="sr-only">القائمة</SheetTitle><SidebarBody onNav={() => setMobile(false)} /></SheetContent>
@@ -202,7 +203,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <div className="px-4 pb-3 sm:hidden"><GlobalSearch /></div>
         </header>
-        <main className="mx-auto max-w-[1400px] px-4 py-8 md:px-8 md:py-10">{children}</main>
+        <main className="mx-auto min-w-0 max-w-[1400px] px-4 py-8 md:px-8 md:py-10">{children}</main>
       </div>
       <RightFormSheet />
     </div>

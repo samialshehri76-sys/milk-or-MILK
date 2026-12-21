@@ -7,6 +7,7 @@ import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { StoreProvider } from '@/lib/store';
 import { AppShell } from '@/components/layout';
+import SplashPage from '@/pages/splash';
 import Dashboard from '@/pages/dashboard';
 import Rights from '@/pages/rights';
 import RightDetail from '@/pages/right-detail';
@@ -14,21 +15,31 @@ import Deadlines from '@/pages/deadlines';
 import Documents from '@/pages/documents';
 import Reports from '@/pages/reports';
 import SettingsPage from '@/pages/settings';
+import AboutPage from '@/pages/about';
 
 const queryClient = new QueryClient();
 
 function Router() {
+  const [location] = useLocation();
+  if (location === '/') {
+    return (
+      <RoutedErrorBoundary>
+        <SplashPage />
+      </RoutedErrorBoundary>
+    );
+  }
   return (
     <AppShell>
       <RoutedErrorBoundary>
         <Switch>
-          <Route path="/" component={Dashboard} />
+          <Route path="/dashboard" component={Dashboard} />
           <Route path="/rights" component={Rights} />
           <Route path="/rights/:id" component={RightDetail} />
           <Route path="/deadlines" component={Deadlines} />
           <Route path="/documents" component={Documents} />
           <Route path="/reports" component={Reports} />
           <Route path="/settings" component={SettingsPage} />
+          <Route path="/about" component={AboutPage} />
           <Route component={NotFound} />
         </Switch>
       </RoutedErrorBoundary>

@@ -1,0 +1,1 @@
+- [Project scope and positioning](project-scope.md) — Personal portfolio showcase (not commercial SaaS); keep demo names generic, prototype independent, and localStorage active unless approved.
