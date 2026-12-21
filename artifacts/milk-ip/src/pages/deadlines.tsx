@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { AlertOctagon, CalendarClock, CalendarPlus, Check, CircleDashed, Info, Pencil, RefreshCw, Scale, ShieldCheck, Trash2, Flag } from 'lucide-react';
 import { useStore } from '@/lib/store';
-import { DEADLINE_CATS, daysUntil, fmtDate, relDays, TYPE_LABELS } from '@/lib/labels';
+import { DEADLINE_CATS, daysUntil, fmtDate, parseLocalDate, relDays, TYPE_LABELS } from '@/lib/labels';
 import type { Deadline } from '@/lib/types';
 import { PageHeader, EmptyState, ConfirmDialog, StatusBadge, TypeMark } from '@/components/bits';
 import { DeadlineDialog } from '@/components/dialogs';
@@ -111,8 +111,8 @@ export default function Deadlines() {
                 return (
                   <li key={d.id} data-testid={`row-deadline-${d.id}`} className={cn('flex flex-wrap items-center gap-4 px-5 py-4 transition hover:bg-[#F5F3EE]/50', d.completed && 'opacity-60')}>
                     <div className={cn('w-16 shrink-0 rounded-xl border py-2 text-center', late ? 'border-[#B5503F]/30 bg-[#B5503F]/[0.05]' : near ? 'border-[#C5A46D]/50 bg-[#C5A46D]/10' : 'border-border')}>
-                      <p className="num text-lg font-semibold leading-none">{new Date(d.dueDate).getDate()}</p>
-                      <p className="mt-1 text-[10px] text-muted-foreground">{new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { month: 'short' }).format(new Date(d.dueDate))} <span className="num">{d.dueDate.slice(2, 4)}</span></p>
+                      <p className="num text-lg font-semibold leading-none">{parseLocalDate(d.dueDate).getDate()}</p>
+                      <p className="mt-1 text-[10px] text-muted-foreground">{new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { month: 'short' }).format(parseLocalDate(d.dueDate))} <span className="num">{d.dueDate.slice(2, 4)}</span></p>
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className={cn('text-sm font-medium', d.completed && 'line-through')}>{d.title}</p>

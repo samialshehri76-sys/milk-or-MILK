@@ -102,13 +102,16 @@ export const EXTRA_FIELDS: Record<RightType, ExtraField[]> = {
 
 const fmt = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
 const fmtShort = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'short' });
+export function parseLocalDate(d: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T00:00:00') : new Date(d);
+}
 export function fmtDate(d?: string) {
   if (!d) return '—';
-  const x = new Date(d);
+  const x = parseLocalDate(d);
   return isNaN(x.getTime()) ? '—' : fmt.format(x);
 }
 export function fmtShortDate(d: string) {
-  return fmtShort.format(new Date(d));
+  return fmtShort.format(parseLocalDate(d));
 }
 export function daysUntil(d: string) {
   const a = new Date(d.slice(0, 10) + 'T00:00:00').getTime();

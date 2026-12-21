@@ -15,7 +15,7 @@ export default function Dashboard() {
 
   const upcoming = useMemo(() => deadlines.filter((d) => !d.completed).sort((a, b) => a.dueDate.localeCompare(b.dueDate)), [deadlines]);
   const soon = upcoming.filter((d) => daysUntil(d.dueDate) >= 0 && daysUntil(d.dueDate) <= 90);
-  const needAction = rights.filter((r) => r.status === 'action_required' || r.status === 'expiring_soon').length;
+  const needAction = rights.filter((r) => r.status === 'action_required').length;
   const count = (t: string) => rights.filter((r) => r.type === t).length;
 
   const kpis = [
@@ -98,23 +98,25 @@ export default function Dashboard() {
         <Panel className="xl:col-span-2" title="المواعيد القادمة" icon={CalendarCheck} action={<Link href="/deadlines" className="text-xs text-[#7D6334] hover:underline">عرض الكل</Link>}>
           <div className="px-6 pb-6">
             {upcoming.length === 0 ? <EmptyState icon={CalendarCheck} title="لا مواعيد مفتوحة" desc="أضف مواعيد الحقوق لتظهر هنا مرتبة زمنيًا." /> : (
-              <ol className="relative space-y-1 border-r border-dashed border-border pr-5">
-                {upcoming.slice(0, 6).map((d) => {
-                  const n = daysUntil(d.dueDate);
-                  return (
-                    <li key={d.id} className="relative">
-                      <span className={cn('absolute -right-[25px] top-4 size-2.5 rounded-full ring-4 ring-card', n < 0 ? 'bg-[#B5503F]' : n <= 14 ? 'bg-[#C5A46D]' : 'bg-[#354943]')} />
-                      <Link href={`/rights/${d.rightId}`} className="block rounded-xl px-3 py-2.5 transition hover:bg-muted/60">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-sm font-medium">{d.title}</p>
-                          <span className={cn('shrink-0 text-[11px]', n < 0 ? 'text-[#9A4033] font-medium' : 'text-muted-foreground')}>{relDays(d.dueDate)}</span>
-                        </div>
-                        <p className="mt-0.5 truncate text-xs text-muted-foreground">{rightById(d.rightId)?.name} · {fmtDate(d.dueDate)}</p>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
+              <div className="max-h-[340px] overflow-y-auto pl-1">
+                <ol className="relative space-y-1 border-r border-dashed border-border pr-5">
+                  {upcoming.map((d) => {
+                    const n = daysUntil(d.dueDate);
+                    return (
+                      <li key={d.id} className="relative">
+                        <span className={cn('absolute -right-[25px] top-4 size-2.5 rounded-full ring-4 ring-card', n < 0 ? 'bg-[#B5503F]' : n <= 14 ? 'bg-[#C5A46D]' : 'bg-[#354943]')} />
+                        <Link href={`/rights/${d.rightId}`} className="block rounded-xl px-3 py-2.5 transition hover:bg-muted/60">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="truncate text-sm font-medium">{d.title}</p>
+                            <span className={cn('shrink-0 text-[11px]', n < 0 ? 'text-[#9A4033] font-medium' : 'text-muted-foreground')}>{relDays(d.dueDate)}</span>
+                          </div>
+                          <p className="mt-0.5 truncate text-xs text-muted-foreground">{rightById(d.rightId)?.name} · {fmtDate(d.dueDate)}</p>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
             )}
           </div>
         </Panel>
