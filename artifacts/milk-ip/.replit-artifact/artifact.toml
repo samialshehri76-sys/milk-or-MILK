@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "مِلك | MILK"
+description = "تطبيق ويب SaaS احترافي لإدارة حقوق الملكية الفكرية لمكاتب المحاماة في المملكة العربية السعودية، يدعم إدارة العلامات التجارية وبراءات الاختراع وحقوق المؤلف والتصميمات الصناعية والأسرار التجارية والمواعيد والمستندات والتقارير."
+version = "1.0.0"
+id = "artifacts/milk-ip"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20723
+
+[services.development]
+run = "pnpm --filter @workspace/milk-ip run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/milk-ip", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/milk-ip/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20723"
+BASE_PATH = "/"
