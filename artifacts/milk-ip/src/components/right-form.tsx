@@ -66,7 +66,7 @@ export function RightFormSheet() {
       } else {
         const r = addRight(payload, files);
         toast({ title: 'أُضيف الحق إلى المحفظة', description: `«${r.name}» متاح الآن ضمن محفظة الحقوق.` });
-        navigate(`/rights/${r.id}`);
+        navigate(`/app/rights/${r.id}`);
       }
       closeRightForm();
     } catch {

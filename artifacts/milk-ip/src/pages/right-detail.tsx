@@ -47,7 +47,7 @@ export default function RightDetail() {
   if (!right) {
     return (
       <div className="rounded-2xl border border-card-border bg-card">
-        <EmptyState icon={FileQuestion} title="الحق غير موجود" desc="ربما حُذف هذا الحق أو أن الرابط غير صحيح." action={<Link href="/rights" className="text-sm text-[#7D6334] hover:underline">العودة إلى المحفظة</Link>} />
+        <EmptyState icon={FileQuestion} title="الحق غير موجود" desc="ربما حُذف هذا الحق أو أن الرابط غير صحيح." action={<Link href="/app/rights" className="text-sm text-[#7D6334] hover:underline">العودة إلى المحفظة</Link>} />
       </div>
     );
   }
@@ -56,7 +56,7 @@ export default function RightDetail() {
 
   function onConfirm() {
     if (!confirm) return;
-    if (confirm.kind === 'right') { deleteRight(confirm.id); toast({ title: 'حُذف الحق', description: confirm.name }); navigate('/rights'); }
+    if (confirm.kind === 'right') { deleteRight(confirm.id); toast({ title: 'حُذف الحق', description: confirm.name }); navigate('/app/rights'); }
     if (confirm.kind === 'doc') { deleteDocument(confirm.id); toast({ title: 'حُذف المستند' }); }
     if (confirm.kind === 'deadline') { deleteDeadline(confirm.id); toast({ title: 'حُذف الموعد' }); }
     setConfirm(null);
@@ -73,7 +73,7 @@ export default function RightDetail() {
 
   return (
     <div>
-      <Link href="/rights" className="mb-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition hover:text-foreground"><ArrowRight className="size-4" /> محفظة الحقوق</Link>
+      <Link href="/app/rights" className="mb-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition hover:text-foreground"><ArrowRight className="size-4" /> محفظة الحقوق</Link>
 
       <section className="rise mb-6 rounded-3xl border border-card-border bg-card p-6 md:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">

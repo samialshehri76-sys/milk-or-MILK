@@ -19,12 +19,12 @@ export default function Dashboard() {
   const count = (t: string) => rights.filter((r) => r.type === t).length;
 
   const kpis = [
-    { label: 'إجمالي الحقوق', value: rights.length, icon: Layers, href: '/rights', hero: true },
-    { label: 'العلامات التجارية', value: count('trademark'), icon: Award, href: '/rights?type=trademark' },
-    { label: 'براءات الاختراع', value: count('patent'), icon: Lightbulb, href: '/rights?type=patent' },
-    { label: 'حقوق المؤلف', value: count('copyright'), icon: BookOpen, href: '/rights?type=copyright' },
-    { label: 'تتطلب إجراءً', value: needAction, icon: AlertTriangle, href: '/rights?status=action_required', warn: true },
-    { label: 'مواعيد قادمة (90 يومًا)', value: soon.length, icon: CalendarClock, href: '/deadlines' },
+    { label: 'إجمالي الحقوق', value: rights.length, icon: Layers, href: '/app/rights', hero: true },
+    { label: 'العلامات التجارية', value: count('trademark'), icon: Award, href: '/app/rights?type=trademark' },
+    { label: 'براءات الاختراع', value: count('patent'), icon: Lightbulb, href: '/app/rights?type=patent' },
+    { label: 'حقوق المؤلف', value: count('copyright'), icon: BookOpen, href: '/app/rights?type=copyright' },
+    { label: 'تتطلب إجراءً', value: needAction, icon: AlertTriangle, href: '/app/rights?status=action_required', warn: true },
+    { label: 'مواعيد قادمة (90 يومًا)', value: soon.length, icon: CalendarClock, href: '/app/deadlines' },
   ];
 
   const chartData = mode === 'type'
@@ -42,8 +42,8 @@ export default function Dashboard() {
         <h1 className="mt-3 text-2xl font-semibold md:text-3xl">أهلًا بك في مِلك، حيث تلتقي المعرفة القانونية بالتنظيم الذكي.</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#F5F3EE]/70">تابع محفظة حقوق الملكية الفكرية، وأدر مستنداتها ومواعيدها وإجراءاتها من مساحة واحدة، بكل وضوح وثقة.</p>
         <div className="mt-6 flex flex-wrap gap-2">
-          <Link href="/deadlines" className="inline-flex items-center gap-2 rounded-xl bg-[#C5A46D] px-4 py-2 text-sm font-medium text-[#172B28] transition hover:bg-[#d3b47f]">مراجعة المواعيد <ArrowLeft className="size-4" /></Link>
-          <Link href="/rights" className="inline-flex items-center gap-2 rounded-xl border border-[#F5F3EE]/20 px-4 py-2 text-sm transition hover:bg-[#F5F3EE]/10">فتح المحفظة</Link>
+          <Link href="/app/deadlines" className="inline-flex items-center gap-2 rounded-xl bg-[#C5A46D] px-4 py-2 text-sm font-medium text-[#172B28] transition hover:bg-[#d3b47f]">مراجعة المواعيد <ArrowLeft className="size-4" /></Link>
+          <Link href="/app/rights" className="inline-flex items-center gap-2 rounded-xl border border-[#F5F3EE]/20 px-4 py-2 text-sm transition hover:bg-[#F5F3EE]/10">فتح المحفظة</Link>
         </div>
       </section>
 
@@ -93,7 +93,7 @@ export default function Dashboard() {
           </div>
         </Panel>
 
-        <Panel className="xl:col-span-2" title="المواعيد القادمة" icon={CalendarCheck} action={<Link href="/deadlines" className="text-xs text-[#7D6334] hover:underline">عرض الكل</Link>}>
+        <Panel className="xl:col-span-2" title="المواعيد القادمة" icon={CalendarCheck} action={<Link href="/app/deadlines" className="text-xs text-[#7D6334] hover:underline">عرض الكل</Link>}>
           <div className="px-6 pb-6">
             {upcoming.length === 0 ? <EmptyState icon={CalendarCheck} title="لا مواعيد مفتوحة" desc="أضف مواعيد الحقوق لتظهر هنا مرتبة زمنيًا." /> : (
               <div className="max-h-[340px] overflow-y-auto pl-1">
@@ -103,7 +103,7 @@ export default function Dashboard() {
                     return (
                       <li key={d.id} className="relative">
                         <span className={cn('absolute -right-[25px] top-4 size-2.5 rounded-full ring-4 ring-card', n < 0 ? 'bg-[#B5503F]' : n <= 14 ? 'bg-[#C5A46D]' : 'bg-[#354943]')} />
-                        <Link href={`/rights/${d.rightId}`} className="block rounded-xl px-3 py-2.5 transition hover:bg-muted/60">
+                        <Link href={`/app/rights/${d.rightId}`} className="block rounded-xl px-3 py-2.5 transition hover:bg-muted/60">
                           <div className="flex items-center justify-between gap-2">
                             <p className="truncate text-sm font-medium">{d.title}</p>
                             <span className={cn('shrink-0 text-[11px]', n < 0 ? 'text-[#9A4033] font-medium' : 'text-muted-foreground')}>{relDays(d.dueDate)}</span>
@@ -140,7 +140,7 @@ export default function Dashboard() {
               <li key={a.id} className="flex gap-3 rounded-xl px-2 py-2.5 hover:bg-muted/50">
                 <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#C5A46D]" />
                 <div className="min-w-0">
-                  {a.rightId && rightById(a.rightId) ? <Link href={`/rights/${a.rightId}`} className="text-sm leading-relaxed hover:text-[#7D6334]">{a.message}</Link> : <p className="text-sm leading-relaxed">{a.message}</p>}
+                  {a.rightId && rightById(a.rightId) ? <Link href={`/app/rights/${a.rightId}`} className="text-sm leading-relaxed hover:text-[#7D6334]">{a.message}</Link> : <p className="text-sm leading-relaxed">{a.message}</p>}
                   <p className="text-[11px] text-muted-foreground">{relTime(a.at)}</p>
                 </div>
               </li>

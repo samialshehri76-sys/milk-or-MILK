@@ -74,10 +74,10 @@ export function buildSeed(): AppData {
   ];
 
   const notices: Notice[] = [
-    { id: 'n1', title: 'مهلة متأخرة', body: 'إيداع عناصر الحماية المعدلة — حساس رصد تسرب الغاز', link: '/rights/r7', read: false, at: ago(2) },
-    { id: 'n2', title: 'موعد خلال 8 أيام', body: 'تقديم الرد على الاعتراض — علامة مَرسى', link: '/rights/r4', read: false, at: ago(5) },
-    { id: 'n3', title: 'حق قريب الانتهاء', body: 'علامة «دُرّة الجنوب» تنتهي في 9 يناير 2027', link: '/rights/r3', read: false, at: ago(26) },
-    { id: 'n4', title: 'مواعيد بانتظار المراجعة', body: 'هناك 3 مواعيد لم تتم مراجعتها بعد', link: '/deadlines', read: true, at: ago(72) },
+    { id: 'n1', title: 'مهلة متأخرة', body: 'إيداع عناصر الحماية المعدلة — حساس رصد تسرب الغاز', link: '/app/rights/r7', read: false, at: ago(2) },
+    { id: 'n2', title: 'موعد خلال 8 أيام', body: 'تقديم الرد على الاعتراض — علامة مَرسى', link: '/app/rights/r4', read: false, at: ago(5) },
+    { id: 'n3', title: 'حق قريب الانتهاء', body: 'علامة «دُرّة الجنوب» تنتهي في 9 يناير 2027', link: '/app/rights/r3', read: false, at: ago(26) },
+    { id: 'n4', title: 'مواعيد بانتظار المراجعة', body: 'هناك 3 مواعيد لم تتم مراجعتها بعد', link: '/app/deadlines', read: true, at: ago(72) },
   ];
 
   return {

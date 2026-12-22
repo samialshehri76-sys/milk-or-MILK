@@ -45,7 +45,7 @@ export default function Rights() {
         <button data-testid={`button-actions-${r.id}`} onClick={(e) => e.stopPropagation()} className="grid size-8 place-items-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-foreground"><MoreHorizontal className="size-4" /></button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44 rounded-xl" onClick={(e) => e.stopPropagation()}>
-        <DropdownMenuItem onClick={() => navigate(`/rights/${r.id}`)} className="gap-2"><Eye className="size-4" /> عرض التفاصيل</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => navigate(`/app/rights/${r.id}`)} className="gap-2"><Eye className="size-4" /> عرض التفاصيل</DropdownMenuItem>
         <DropdownMenuItem onClick={() => openRightForm(r)} className="gap-2"><Pencil className="size-4" /> تعديل</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => setToDelete(r)} className="gap-2 text-destructive focus:text-destructive"><Trash2 className="size-4" /> حذف</DropdownMenuItem>
@@ -116,7 +116,7 @@ export default function Rights() {
             </thead>
             <tbody>
               {list.map((r) => (
-                <tr key={r.id} data-testid={`row-right-${r.id}`} onClick={() => navigate(`/rights/${r.id}`)} className="cursor-pointer border-b border-border/60 transition-colors last:border-0 hover:bg-[#F5F3EE]/70">
+                <tr key={r.id} data-testid={`row-right-${r.id}`} onClick={() => navigate(`/app/rights/${r.id}`)} className="cursor-pointer border-b border-border/60 transition-colors last:border-0 hover:bg-[#F5F3EE]/70">
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
                       <TypeMark type={r.type} size="sm" />
@@ -137,7 +137,7 @@ export default function Rights() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((r, i) => (
-            <Link key={r.id} href={`/rights/${r.id}`} data-testid={`card-right-${r.id}`} style={{ animationDelay: `${i * 30}ms` }}
+            <Link key={r.id} href={`/app/rights/${r.id}`} data-testid={`card-right-${r.id}`} style={{ animationDelay: `${i * 30}ms` }}
               className="rise group flex flex-col rounded-2xl border border-card-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C5A46D]/50 hover:shadow-[var(--shadow-lg)]">
               <div className="flex items-start justify-between gap-2">
                 <TypeMark type={r.type} />

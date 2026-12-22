@@ -83,7 +83,7 @@ export default function Deadlines() {
                 const next = deadlines.filter((d) => d.rightId === r.id && !d.completed).sort((a, b) => a.dueDate.localeCompare(b.dueDate))[0];
                 return (
                   <li key={r.id}>
-                    <Link href={`/rights/${r.id}`} className="flex flex-wrap items-center gap-4 px-5 py-4 transition hover:bg-[#F5F3EE]/60">
+                    <Link href={`/app/rights/${r.id}`} className="flex flex-wrap items-center gap-4 px-5 py-4 transition hover:bg-[#F5F3EE]/60">
                       <TypeMark type={r.type} size="sm" />
                       <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{r.name}</p><p className="text-xs text-muted-foreground">{TYPE_LABELS[r.type]} · {r.owner}</p></div>
                       <p className="text-xs text-muted-foreground">{next ? `الموعد التالي: ${fmtDate(next.dueDate)}` : 'لا يوجد موعد مسجل'}</p>
@@ -117,7 +117,7 @@ export default function Deadlines() {
                     <div className="min-w-0 flex-1">
                       <p className={cn('text-sm font-medium', d.completed && 'line-through')}>{d.title}</p>
                       <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                        <Link href={`/rights/${d.rightId}`} className="hover:text-[#7D6334]">{r?.name ?? 'حق محذوف'}</Link> · {DEADLINE_CATS[d.category]}
+                        <Link href={`/app/rights/${d.rightId}`} className="hover:text-[#7D6334]">{r?.name ?? 'حق محذوف'}</Link> · {DEADLINE_CATS[d.category]}
                       </p>
                     </div>
                     <span className={cn('text-xs', late ? 'font-medium text-[#9A4033]' : near ? 'text-[#7D6334]' : 'text-muted-foreground')}>{d.completed ? 'منجز' : relDays(d.dueDate)}</span>

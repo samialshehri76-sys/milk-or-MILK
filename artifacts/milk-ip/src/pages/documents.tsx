@@ -56,7 +56,7 @@ export default function Documents() {
                 <DocIcon mime={d.mime} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{d.name}</p>
-                  <p className="truncate text-xs text-muted-foreground"><Link href={`/rights/${d.rightId}`} className="hover:text-[#7D6334]">{rightById(d.rightId)?.name}</Link></p>
+                  <p className="truncate text-xs text-muted-foreground"><Link href={`/app/rights/${d.rightId}`} className="hover:text-[#7D6334]">{rightById(d.rightId)?.name}</Link></p>
                 </div>
                 <span className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] text-muted-foreground">{d.category}</span>
                 <span className="w-20 text-xs text-muted-foreground">{fmtSize(d.size)}</span>

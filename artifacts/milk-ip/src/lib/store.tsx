@@ -78,7 +78,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       let n: AppData = { ...d, rights: [right, ...d.rights] };
       if (docs?.length) n.documents = [...docs.map((x) => ({ ...x, id: uid(), rightId: right.id, uploadedAt: now })), ...n.documents];
       n = log(n, 'create', `أُضيف حق جديد: ${right.name}`, right.id);
-      if (right.status === 'action_required') n = notify(n, { title: 'حق يتطلب إجراء', body: right.name, link: `/rights/${right.id}` });
+      if (right.status === 'action_required') n = notify(n, { title: 'حق يتطلب إجراء', body: right.name, link: `/app/rights/${right.id}` });
       return n;
     });
     return right;
@@ -115,7 +115,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const right = d.rights.find((r) => r.id === input.rightId);
       let n: AppData = { ...d, deadlines: [...d.deadlines, { ...input, id: uid(), createdAt: new Date().toISOString() }] };
       n = log(n, 'deadline', `أُضيف موعد «${input.title}» إلى ${right?.name ?? ''}`, input.rightId);
-      n = notify(n, { title: 'موعد جديد', body: `${input.title} — ${right?.name ?? ''}`, link: '/deadlines' });
+      n = notify(n, { title: 'موعد جديد', body: `${input.title} — ${right?.name ?? ''}`, link: '/app/deadlines' });
       return n;
     });
   }, []);

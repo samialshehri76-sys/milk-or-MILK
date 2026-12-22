@@ -44,7 +44,7 @@ export function PageHeader({ eyebrow, title, desc, actions }: { eyebrow?: string
 
 export function Panel({ children, className, title, action, icon: Icon }: { children: ReactNode; className?: string; title?: string; action?: ReactNode; icon?: LucideIcon }) {
   return (
-    <section className={cn('rounded-2xl border border-card-border bg-card shadow-[var(--shadow-sm)]', className)}>
+    <section className={cn('min-w-0 rounded-2xl border border-card-border bg-card shadow-[var(--shadow-sm)]', className)}>
       {title && (
         <div className="flex items-center justify-between gap-3 px-6 pt-5 pb-4">
           <h2 className="flex items-center gap-2 text-[0.95rem] font-semibold">

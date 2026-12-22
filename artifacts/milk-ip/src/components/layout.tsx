@@ -11,13 +11,13 @@ import { TypeMark } from './bits';
 import { RightFormSheet } from './right-form';
 
 const NAV = [
-  { href: '/dashboard', label: 'لوحة التحكم', icon: LayoutDashboard },
-  { href: '/rights', label: 'محفظة الحقوق', icon: Briefcase },
-  { href: '/deadlines', label: 'المواعيد والتنبيهات', icon: CalendarClock },
-  { href: '/documents', label: 'المستندات', icon: FileStack },
-  { href: '/reports', label: 'التقارير', icon: BarChart3 },
-  { href: '/settings', label: 'الإعدادات', icon: Settings2 },
-  { href: '/about', label: 'عن مِلك', icon: Info },
+  { href: '/app', label: 'لوحة التحكم', icon: LayoutDashboard },
+  { href: '/app/rights', label: 'محفظة الحقوق', icon: Briefcase },
+  { href: '/app/deadlines', label: 'المواعيد والتنبيهات', icon: CalendarClock },
+  { href: '/app/documents', label: 'المستندات', icon: FileStack },
+  { href: '/app/reports', label: 'التقارير', icon: BarChart3 },
+  { href: '/app/settings', label: 'الإعدادات', icon: Settings2 },
+  { href: '/app/about', label: 'عن مِلك', icon: Info },
 ];
 
 function Logo({ onNav }: { onNav?: () => void }) {
@@ -41,15 +41,15 @@ function NavList({ onNav }: { onNav?: () => void }) {
   return (
     <nav className="space-y-1">
       {NAV.map((n) => {
-        const active = n.href === '/dashboard' ? loc === '/dashboard' : loc.startsWith(n.href);
+        const active = n.href === '/app' ? loc === '/app' : loc.startsWith(n.href);
         return (
-          <Link key={n.href} href={n.href} onClick={onNav} data-testid={`link-nav-${n.href.slice(1) || 'home'}`}
+          <Link key={n.href} href={n.href} onClick={onNav} data-testid={`link-nav-${n.href.replace(/^\/app\/?/, '') || 'home'}`}
             className={cn('group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-all duration-200',
               active ? 'bg-[#354943] text-[#F5F3EE]' : 'text-[#F5F3EE]/65 hover:bg-[#354943]/50 hover:text-[#F5F3EE]')}>
             {active && <span className="absolute right-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-l-full bg-[#C5A46D]" />}
             <n.icon className={cn('size-[18px] stroke-[1.6]', active ? 'text-[#C5A46D]' : 'opacity-80')} />
             <span className="flex-1">{n.label}</span>
-            {n.href === '/deadlines' && overdue > 0 && <span className="num rounded-full bg-[#C5A46D] px-1.5 text-[10px] font-semibold text-[#172B28]">{overdue}</span>}
+            {n.href === '/app/deadlines' && overdue > 0 && <span className="num rounded-full bg-[#C5A46D] px-1.5 text-[10px] font-semibold text-[#172B28]">{overdue}</span>}
           </Link>
         );
       })}
@@ -114,16 +114,16 @@ function GlobalSearch() {
         <div className="rise absolute inset-x-0 top-12 z-50 max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-popover p-2 shadow-[var(--shadow-xl)]">
           {total === 0 && <p className="px-4 py-8 text-center text-sm text-muted-foreground">لا توجد نتائج مطابقة لـ«{q}»</p>}
           {res.rights.length > 0 && <Group label="الحقوق">{res.rights.map((r) => (
-            <button key={r.id} onClick={() => go(`/rights/${r.id}`)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-right hover:bg-muted">
+            <button key={r.id} onClick={() => go(`/app/rights/${r.id}`)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-right hover:bg-muted">
               <TypeMark type={r.type} size="sm" />
               <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{r.name}</span><span className="block truncate text-xs text-muted-foreground">{r.owner} · <span className="num">{r.regNumber}</span></span></span>
             </button>))}</Group>}
           {res.deadlines.length > 0 && <Group label="المواعيد">{res.deadlines.map((d) => (
-            <button key={d.id} onClick={() => go(`/rights/${d.rightId}`)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-right hover:bg-muted">
+            <button key={d.id} onClick={() => go(`/app/rights/${d.rightId}`)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-right hover:bg-muted">
               <CalendarClock className="size-4 text-[#C5A46D]" /><span className="flex-1 truncate text-sm">{d.title}</span><span className="text-xs text-muted-foreground">{fmtDate(d.dueDate)}</span>
             </button>))}</Group>}
           {res.docs.length > 0 && <Group label="المستندات">{res.docs.map((d) => (
-            <button key={d.id} onClick={() => go(`/rights/${d.rightId}`)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-right hover:bg-muted">
+            <button key={d.id} onClick={() => go(`/app/rights/${d.rightId}`)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-right hover:bg-muted">
               <FileText className="size-4 text-[#354943]" /><span className="flex-1 truncate text-sm">{d.name}</span>
             </button>))}</Group>}
         </div>
@@ -193,7 +193,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Button data-testid="button-add-right" onClick={() => openRightForm()} className="h-10 gap-2 rounded-xl px-4">
               <Plus className="size-4" /><span className="hidden md:inline">إضافة حق جديد</span>
             </Button>
-            <Link href="/settings" data-testid="link-profile" className="hidden items-center gap-3 rounded-xl py-1 pl-1 pr-3 transition hover:bg-card md:flex">
+            <Link href="/app/settings" data-testid="link-profile" className="hidden items-center gap-3 rounded-xl py-1 pl-1 pr-3 transition hover:bg-card md:flex">
               <div className="text-left leading-tight" dir="rtl">
                 <p className="text-sm font-medium text-right">{settings.lawyerName}</p>
                 <p className="max-w-[180px] truncate text-[11px] text-muted-foreground text-right">{settings.jobTitle}</p>
