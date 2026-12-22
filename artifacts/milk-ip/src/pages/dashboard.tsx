@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 const fullDate = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
 export default function Dashboard() {
-  const { rights, deadlines, activities, settings, rightById } = useStore();
+  const { rights, deadlines, activities, rightById } = useStore();
   const [mode, setMode] = useState<'type' | 'status'>('type');
 
   const upcoming = useMemo(() => deadlines.filter((d) => !d.completed).sort((a, b) => a.dueDate.localeCompare(b.dueDate)), [deadlines]);
@@ -31,8 +31,6 @@ export default function Dashboard() {
     ? TYPES.map((t) => ({ name: TYPE_PLURAL[t], value: count(t), color: TYPE_COLORS[t] }))
     : STATUSES.map((s) => ({ name: STATUS_LABELS[s], value: rights.filter((r) => r.status === s).length, color: STATUS_DOT[s] }));
 
-  const firstName = settings.lawyerName.split(' ').slice(0, 2).join(' ');
-
   return (
     <div>
       <section className="rise relative mb-8 overflow-hidden rounded-3xl bg-[#172B28] px-7 py-9 text-[#F5F3EE] md:px-10">
@@ -41,8 +39,8 @@ export default function Dashboard() {
           <path d="M100 0 L100 200 M0 100 L200 100" stroke="#C5A46D" strokeWidth="0.4" />
         </svg>
         <p className="text-xs text-[#C5A46D]">{fullDate.format(TODAY)}</p>
-        <h1 className="mt-3 text-2xl font-semibold md:text-3xl">مساء الخير، {firstName}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#F5F3EE]/70">{settings.firmName} — لديك <span className="text-[#C5A46D] font-medium">{soon.length}</span> مواعيد خلال الأشهر الثلاثة القادمة و<span className="text-[#C5A46D] font-medium">{needAction}</span> حقوق تستدعي متابعتك.</p>
+        <h1 className="mt-3 text-2xl font-semibold md:text-3xl">أهلًا بك في مِلك، حيث تلتقي المعرفة القانونية بالتنظيم الذكي.</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#F5F3EE]/70">تابع محفظة حقوق الملكية الفكرية، وأدر مستنداتها ومواعيدها وإجراءاتها من مساحة واحدة، بكل وضوح وثقة.</p>
         <div className="mt-6 flex flex-wrap gap-2">
           <Link href="/deadlines" className="inline-flex items-center gap-2 rounded-xl bg-[#C5A46D] px-4 py-2 text-sm font-medium text-[#172B28] transition hover:bg-[#d3b47f]">مراجعة المواعيد <ArrowLeft className="size-4" /></Link>
           <Link href="/rights" className="inline-flex items-center gap-2 rounded-xl border border-[#F5F3EE]/20 px-4 py-2 text-sm transition hover:bg-[#F5F3EE]/10">فتح المحفظة</Link>
