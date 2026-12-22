@@ -9,6 +9,7 @@ import { daysUntil, fmtDate, relTime } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import { TypeMark } from './bits';
 import { RightFormSheet } from './right-form';
+import { BrandLockup } from './brand';
 
 const NAV = [
   { href: '/app', label: 'لوحة التحكم', icon: LayoutDashboard },
@@ -22,14 +23,8 @@ const NAV = [
 
 function Logo({ onNav }: { onNav?: () => void }) {
   return (
-    <Link href="/" onClick={onNav} data-testid="link-brand-splash" className="group flex items-center gap-3">
-      <div className="relative grid size-10 place-items-center rounded-xl border border-[#C5A46D]/50 bg-[#C5A46D]/10 transition group-hover:border-[#C5A46D] group-hover:bg-[#C5A46D]/20">
-        <span className="text-lg font-bold text-[#C5A46D] leading-none">م</span>
-      </div>
-      <div className="leading-tight">
-        <p className="text-lg font-semibold text-[#F5F3EE]">مِلك</p>
-        <p className="text-[10px] tracking-[0.35em] text-[#C5A46D]/80" dir="ltr">MILK</p>
-      </div>
+    <Link href="/" onClick={onNav} data-testid="link-brand-splash" aria-label="العودة إلى مِلك" className="group rounded-lg transition-opacity hover:opacity-85">
+      <BrandLockup tone="onDark" />
     </Link>
   );
 }
@@ -188,6 +183,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex h-[68px] items-center gap-3 px-4 md:px-8">
             <button data-testid="button-menu" onClick={() => setMobile(true)} className="grid size-10 place-items-center rounded-xl border border-border bg-card lg:hidden"><Menu className="size-5" /></button>
             <div className="hidden flex-1 sm:block"><GlobalSearch /></div>
+            <Link href="/" aria-label="العودة إلى مِلك" className="shrink-0 sm:hidden">
+              <BrandLockup tone="onLight" size="small" />
+            </Link>
             <div className="flex-1 sm:hidden" />
             <Notifications />
             <Button data-testid="button-add-right" onClick={() => openRightForm()} className="h-10 gap-2 rounded-xl px-4">

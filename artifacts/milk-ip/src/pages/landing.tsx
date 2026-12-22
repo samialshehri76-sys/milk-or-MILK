@@ -26,6 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { BrandLockup, BrandMark } from '@/components/brand';
 
 const SECTIONS = [
   { id: 'hero', label: 'الرئيسية' },
@@ -366,24 +367,9 @@ export default function LandingPage() {
           <button
             type="button"
             onClick={() => scrollToSection('hero')}
-            className="flex items-center gap-3 text-right"
+            className="group flex items-center gap-3 text-right"
           >
-            <span
-              className={cn(
-                'grid size-9 place-items-center rounded-xl border transition-colors',
-                scrolled
-                  ? 'border-[#C5A46D]/60 bg-[#172B28] text-[#C5A46D]'
-                  : 'border-[#C5A46D]/50 bg-[#C5A46D]/10 text-[#C5A46D]',
-              )}
-            >
-              <span className="text-base font-bold leading-none">م</span>
-            </span>
-            <span className="leading-tight">
-              <span className="block text-base font-semibold">مِلك</span>
-              <span className="block text-[9px] tracking-[0.35em] text-[#C5A46D]" dir="ltr">
-                MILK
-              </span>
-            </span>
+            <BrandLockup tone={scrolled ? 'onLight' : 'onDark'} className="transition-transform group-hover:scale-[1.02]" />
           </button>
 
           <nav className="hidden items-center gap-6 lg:flex">
@@ -555,7 +541,7 @@ export default function LandingPage() {
               </motion.svg>
               <div className="pointer-events-none absolute inset-3 rotate-45 rounded-2xl border border-[#C5A46D]/30 bg-[#C5A46D]/[0.05] backdrop-blur-sm" />
               <div className="relative grid size-16 place-items-center rounded-2xl border border-[#C5A46D]/60 bg-[#172B28]/85 shadow-[0_0_40px_rgba(197,164,109,0.22)] backdrop-blur-md md:size-[70px]">
-                <span className="text-3xl font-bold leading-none text-[#C5A46D] md:text-4xl">م</span>
+                <BrandMark tone="onDark" className="size-12 md:size-[54px]" />
               </div>
             </div>
 
@@ -1141,17 +1127,7 @@ export default function LandingPage() {
       <footer className="bg-[#172B28] px-5 py-14 text-[#F5F3EE] md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 border-b border-[#F5F3EE]/10 pb-10 text-center md:flex-row md:text-right">
           <div>
-            <div className="flex items-center justify-center gap-3 md:justify-start">
-              <span className="grid size-10 place-items-center rounded-xl border border-[#C5A46D]/50 bg-[#C5A46D]/10 text-[#C5A46D]">
-                <span className="text-lg font-bold leading-none">م</span>
-              </span>
-              <div className="leading-tight">
-                <p className="text-lg font-semibold">مِلك</p>
-                <p className="text-[10px] tracking-[0.35em] text-[#C5A46D]" dir="ltr">
-                  MILK
-                </p>
-              </div>
-            </div>
+            <BrandLockup tone="onDark" className="justify-center md:justify-start" />
             <p className="mt-3 max-w-md text-xs leading-relaxed text-[#F5F3EE]/65">
               نموذج رقمي مستقل لإدارة حقوق الملكية الفكرية — صُمّم لإبراز تكامل الفهم القانوني مع جودة التنفيذ التقني.
             </p>

@@ -176,6 +176,15 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     font-feature-settings: "ss01";
+    font-kerning: normal;
+    line-height: 1.75;
+    text-rendering: optimizeLegibility;
+  }
+  button, input, textarea, select {
+    font: inherit;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: pretty;
   }
   ::selection { background: hsl(var(--gold) / 0.3); }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
